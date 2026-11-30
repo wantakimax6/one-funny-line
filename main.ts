@@ -58,6 +58,12 @@ function checkLine(text: string): number {
   if (text.includes("\t")) {
     throw new Error("line must have no tab characters");
   }
+  // U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR are invisible
+  // line breaks too: a grader splitting on Unicode line boundaries
+  // would see more than one line even though "\n" is absent.
+  if (text.includes("\u2028") || text.includes("\u2029")) {
+    throw new Error("line must have no U+2028/U+2029 line separators");
+  }
   return length;
 }
 
